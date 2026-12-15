@@ -4,7 +4,7 @@ tenancy_id     = "ocid1.tenancy.oc1..xxxxxxxx"
 user_id        = "ocid1.user.oc1..xxxxxxxx"
 fingerprint    = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
 compartment_id = "ocid1.compartment.oc1..xxxxxxxx" # or the tenancy OCID for the root compartment
-github_org     = "CVVFCM"
+github_org     = "CDV-Ardennes"
 
 # Optional overrides:
 # private_key_path      = "~/oracle-private.pem"
@@ -17,12 +17,11 @@ github_org     = "CVVFCM"
 # default_cluster_issuer = "letsencrypt-staging"  # switch to letsencrypt-prod once verified
 
 # Cloudflare DNS (also: export CLOUDFLARE_API_TOKEN=<token>):
-# cloudflare_zones = { "cvvfcm.fr" = "3fa2035c4239d02756471c8a0f51f247" }
+# cloudflare_zones = { "cdv-ardennes.fr" = "84eafb7a641f64ba47e03eebcaaef93b" }
 # domains = [
-#   { domain = "meteoprint",  zone = "cvvfcm.fr", proxied = true },
-#   { domain = "healthcheck", zone = "cvvfcm.fr", proxied = false }, # cluster HTTP probe
-#   { domain = "traefik",     zone = "cvvfcm.fr", proxied = false }, # dashboard (needs traefik_dashboard_users)
-#   { domain = "api",         zone = "cvvfcm.fr", proxied = false },
+#   { domain = "healthcheck", zone = "cdv-ardennes.fr", proxied = false }, # cluster HTTP probe
+#   { domain = "traefik",     zone = "cdv-ardennes.fr", proxied = false }, # dashboard (needs traefik_dashboard_users)
+#   { domain = "api",         zone = "cdv-ardennes.fr", proxied = false },
 # ]
 
 # Traefik dashboard BasicAuth (also: export TF_VAR_traefik_dashboard_users="$(htpasswd -nbB admin '<pw>')").
@@ -38,8 +37,7 @@ github_org     = "CVVFCM"
 # grafana_cloud_loki_user       = "123456"
 # grafana_cloud_token           = "glc_..."
 
-# GitHub org secret export (also: export GITHUB_TOKEN=<PAT with admin:org>):
-github_org = "my-org"
+# GitHub org secret export (github_org set above; export GITHUB_TOKEN=<fine-grained PAT, org Secrets RW>):
 # kubeconfig_secret_name = "OKE_KUBECONFIG"
 
 # cert-manager DNS-01 (also: export TF_VAR_cloudflare_dns_api_token=<token>):

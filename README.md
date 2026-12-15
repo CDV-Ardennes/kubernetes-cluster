@@ -1,6 +1,6 @@
-# CVVFCM Kubernetes Cluster
+# CDV08 Kubernetes Cluster
 
-Infrastructure-as-code for the **CVVFCM** sailing club's Kubernetes cluster,
+Infrastructure-as-code for the **CDV08** sailing club's Kubernetes cluster,
 running on **Oracle Cloud (OKE) Always-Free tier** and provisioned end-to-end
 with **OpenTofu** — cluster, network, ingress, storage, TLS, DNS and telemetry.
 
@@ -20,7 +20,7 @@ flowchart TB
     user(["👤 Club members / Internet"])
 
     subgraph cf["☁️ Cloudflare"]
-      dns["DNS zone cvvfcm.fr<br/>A records → NLB IP"]
+      dns["DNS zone cdv-ardennes.fr<br/>A records → NLB IP"]
     end
 
     subgraph oci["🟠 Oracle Cloud — Always-Free"]
@@ -77,7 +77,7 @@ sequenceDiagram
     participant R as Gateway + HTTPRoute
     participant P as App Pod
 
-    C->>CF: resolve app.cvvfcm.fr
+    C->>CF: resolve app.cdv-ardennes.fr
     CF-->>C: NLB public IP
     C->>NLB: HTTPS
     NLB->>N: forward — client source IP preserved
@@ -145,10 +145,9 @@ flowchart TB
     cmgr["cert-manager + ClusterIssuers<br/>letsencrypt staging / prod<br/>ns: cert-manager"]
     tr["Traefik v3.7<br/>Gateway provider · entrypoints 8000/8443<br/>ns: traefik"]
     gwm["Gateway 'main'<br/>listeners 8000/8443"]
-    wc["wildcard-tls · *.cvvfcm.fr"]
+    wc["wildcard-tls · *.cdv-ardennes.fr"]
     dash["Dashboard IngressRoute<br/>BasicAuth"]
     hc["healthcheck — Caddy + HTTPRoute"]
-    mp["meteoprint + HTTPRoute"]
     al["Alloy DaemonSet<br/>ns: alloy"]
     gcloud["☁️ Grafana Cloud"]
 
@@ -158,7 +157,7 @@ flowchart TB
     cmgr -- "DNS-01 via Cloudflare" --> wc
     wc --> gwm
     dash --> tr
-    hc & mp -. attach .-> gwm
+    hc -. attach .-> gwm
     al -- "logs + metrics" --> gcloud
 
     classDef ns fill:#0ea5e9,stroke:#0369a1,color:#fff
@@ -174,10 +173,10 @@ flowchart TB
 | Longhorn | `longhorn-system` | Default StorageClass, replicated across node boot disks |
 | Gateway API CRDs | — | Standard channel v1.5 (matched to Traefik v3.7) |
 | Traefik | `traefik` | Ingress via Gateway API, TLS termination, dashboard |
-| cert-manager | `cert-manager` | Let's Encrypt DNS-01 wildcard cert (`*.cvvfcm.fr`) |
+| cert-manager | `cert-manager` | Let's Encrypt DNS-01 wildcard cert (`*.cdv-ardennes.fr`) |
 | Grafana Alloy | `alloy` | Logs + metrics collector → Grafana Cloud |
+| CloudNativePG | `cnpg-system` | Postgres operator; apps declare `Cluster`s on the `longhorn-cnpg` StorageClass |
 | healthcheck | `healthcheck` | Caddy probe app proving the ingress path |
-| meteoprint | `meteoprint` | Application |
 
 External: **Cloudflare** (DNS), **Scaleway Object Storage** (OpenTofu state),
 **GitHub Actions** (CI/CD + org-secret export), **Grafana Cloud** (observability).

@@ -1,4 +1,4 @@
-// Grafana Alloy config for the cvvfcm OKE cluster.
+// Grafana Alloy config for the cdv08 OKE cluster.
 // Endpoints + credentials are injected as env vars by the Helm release
 // (terraform/addons.tf) so this file is generic and secret-free. The Grafana
 // Cloud write token arrives as GCLOUD_TOKEN (from a k8s Secret); per-signal
@@ -50,7 +50,7 @@ loki.write "grafanacloud" {
     }
   }
   external_labels = {
-    cluster = "cvvfcm-oke",
+    cluster = "cdv08-oke",
   }
 }
 
@@ -65,7 +65,7 @@ prometheus.remote_write "grafanacloud" {
     }
   }
   external_labels = {
-    cluster = "cvvfcm-oke",
+    cluster = "cdv08-oke",
   }
 }
 

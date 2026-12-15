@@ -122,7 +122,7 @@ variable "cloudflare_zones" {
   type        = map(string) # zone name => zone ID (not secret)
   description = "Cloudflare zone IDs keyed by zone name."
   default = {
-    "cvvfcm.fr" = "3fa2035c4239d02756471c8a0f51f247"
+    "cdv-ardennes.fr" = "84eafb7a641f64ba47e03eebcaaef93b"
   }
 }
 
@@ -134,27 +134,26 @@ variable "domains" {
   }))
   description = "App hostnames pointed at the NLB."
   default = [
-    { domain = "meteoprint", zone = "cvvfcm.fr", proxied = true },
-    { domain = "healthcheck", zone = "cvvfcm.fr", proxied = false },
-    { domain = "traefik", zone = "cvvfcm.fr", proxied = false },
-    # Catch-all → cluster NLB. Does not match the apex (cvvfcm.fr); explicit
-    # records (e.g. www, meteoprint) take DNS precedence over this wildcard.
+    { domain = "healthcheck", zone = "cdv-ardennes.fr", proxied = false },
+    { domain = "traefik", zone = "cdv-ardennes.fr", proxied = false },
+    # Catch-all → cluster NLB. Does not match the apex (cdv-ardennes.fr); explicit
+    # records (e.g. healthcheck) take DNS precedence over this wildcard.
     # DNS-only: Cloudflare can't proxy a wildcard on the free plan, and the
-    # cluster already serves the trusted *.cvvfcm.fr cert directly.
-    { domain = "*", zone = "cvvfcm.fr", proxied = false },
+    # cluster already serves the trusted *.cdv-ardennes.fr cert directly.
+    { domain = "*", zone = "cdv-ardennes.fr", proxied = false },
   ]
 }
 
 variable "node_hostnames" {
   type        = list(string)
   description = "Optional per-node direct DNS names, assigned in node order. Must hold at least node_count names."
-  default     = ["optimist", "laser", "europe", "declic", "vaurien", "caravelle"]
+  default     = ["bordure", "cunningham", "europe", "declic", "vaurien", "caravelle"]
 }
 
 variable "node_dns_zone" {
   type        = string
   description = "Zone (key into cloudflare_zones) for the per-node direct records."
-  default     = "cvvfcm.fr"
+  default     = "cdv-ardennes.fr"
 }
 
 # --- Add-on versions / TLS ---
@@ -181,6 +180,12 @@ variable "cert_manager_version" {
   type        = string
   description = "cert-manager Helm chart version. Verify latest at charts.jetstack.io."
   default     = "v1.20.2"
+}
+
+variable "cnpg_version" {
+  type        = string
+  description = "CloudNativePG operator Helm chart (cloudnative-pg) version. Verify latest at cloudnative-pg.github.io/charts."
+  default     = "0.29.1" # operator 1.30.1
 }
 
 variable "acme_email" {
@@ -214,7 +219,7 @@ variable "traefik_dashboard_users" {
 variable "traefik_dashboard_host" {
   type        = string
   description = "Hostname the Traefik dashboard IngressRoute matches. Must resolve to the NLB (add it to var.domains)."
-  default     = "traefik.cvvfcm.fr"
+  default     = "traefik.cdv-ardennes.fr"
 }
 
 # --- Grafana Alloy / Grafana Cloud ---

@@ -16,7 +16,7 @@ gateway:
   name: main
   namespace: traefik
 
-hostname: healthcheck.cvvfcm.fr
+hostname: healthcheck.cdv-ardennes.fr
 
 # Deliberately tiny — this is a probe, not a workload.
 resources:

@@ -9,7 +9,7 @@ variable "backend_profile" {
 
 terraform {
   backend "s3" {
-    bucket  = "cvvfcm-terraform-state"
+    bucket  = "cdv08-terraform-state"
     key     = "kubernetes-cluster/terraform.tfstate"
     region  = "fr-par"
     profile = var.backend_profile != "" ? var.backend_profile : null
