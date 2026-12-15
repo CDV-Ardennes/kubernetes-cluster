@@ -113,7 +113,9 @@ data "oci_containerengine_cluster_kube_config" "main" {
 }
 
 locals {
-  kube_cluster_id = data.oci_containerengine_clusters.main.clusters[0].id
+  # Clean state: the lookup is empty, so fall back to the resource (unknown until
+  # apply). This keeps the targeted bootstrap apply evaluable.
+  kube_cluster_id = try(data.oci_containerengine_clusters.main.clusters[0].id, oci_containerengine_cluster.main.id)
   kubeconfig_yaml = yamldecode(data.oci_containerengine_cluster_kube_config.main.content)
   kube_host       = local.kubeconfig_yaml["clusters"][0]["cluster"]["server"]
   kube_ca         = base64decode(local.kubeconfig_yaml["clusters"][0]["cluster"]["certificate-authority-data"])
