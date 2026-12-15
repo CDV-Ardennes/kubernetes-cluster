@@ -141,9 +141,9 @@ and the telemetry hop to Grafana Cloud.
 flowchart TB
     np["OKE node pool ready"]
     lh["Longhorn — default StorageClass<br/>ns: longhorn-system"]
-    crds["Gateway API CRDs v1.5"]
+    crds["Gateway API CRDs v1.7"]
     cmgr["cert-manager + ClusterIssuers<br/>letsencrypt staging / prod<br/>ns: cert-manager"]
-    tr["Traefik v3.7<br/>Gateway provider · entrypoints 8000/8443<br/>ns: traefik"]
+    tr["Traefik v3.8<br/>Gateway provider · entrypoints 8000/8443<br/>ns: traefik"]
     gwm["Gateway 'main'<br/>listeners 8000/8443"]
     wc["wildcard-tls · *.cdv-ardennes.fr"]
     dash["Dashboard IngressRoute<br/>BasicAuth"]
@@ -171,7 +171,7 @@ flowchart TB
 | OKE cluster | — | Managed Kubernetes control plane (`BASIC_CLUSTER`, free) |
 | Worker pool | — | 2× `VM.Standard.A1.Flex` ARM nodes (2 OCPU / 12 GB each) |
 | Longhorn | `longhorn-system` | Default StorageClass, replicated across node boot disks |
-| Gateway API CRDs | — | Standard channel v1.5 (matched to Traefik v3.7) |
+| Gateway API CRDs | — | Standard channel v1.7 (matched to Traefik v3.8) |
 | Traefik | `traefik` | Ingress via Gateway API, TLS termination, dashboard |
 | cert-manager | `cert-manager` | Let's Encrypt DNS-01 wildcard cert (`*.cdv-ardennes.fr`) |
 | Grafana Alloy | `alloy` | Logs + metrics collector → Grafana Cloud |

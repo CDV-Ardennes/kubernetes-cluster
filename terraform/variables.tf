@@ -166,14 +166,14 @@ variable "longhorn_version" {
 
 variable "traefik_chart_version" {
   type        = string
-  description = "Traefik Helm chart version. Empty = latest."
-  default     = ""
+  description = "Traefik Helm chart version. Empty = latest (unsafe: majors break values). Bump gateway_api_version with it."
+  default     = "43.3.0" # Traefik v3.8.2, requires Gateway API CRDs v1.7
 }
 
 variable "gateway_api_version" {
   type        = string
-  description = "Kubernetes Gateway API release tag for the standard-channel CRDs. Keep in lockstep with the Traefik version (v3.7 → v1.5.x)."
-  default     = "v1.5.1"
+  description = "Kubernetes Gateway API release tag for the standard-channel CRDs. Keep in lockstep with the Traefik version (v3.8 → v1.7.x)."
+  default     = "v1.7.0"
 }
 
 variable "cert_manager_version" {

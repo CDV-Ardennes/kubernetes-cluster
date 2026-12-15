@@ -47,7 +47,7 @@ resource "kubernetes_annotations" "oci_bv_nondefault" {
 
 # --- Gateway API CRDs (must precede Traefik's Gateway provider) ---
 
-# Standard channel. Must match the Traefik version: Traefik v3.7's
+# Standard channel. Must match the Traefik version: Traefik v3.7+'s
 # kubernetesGateway provider unconditionally watches TLSRoute + BackendTLSPolicy
 # (both graduated to standard in Gateway API v1.5). With older CRDs those v1
 # watches 404, the provider's caches never sync, and it silently reconciles
@@ -97,9 +97,9 @@ resource "helm_release" "traefik" {
     gateway      = { enabled = false }
     gatewayClass = { enabled = false }
     service = {
-      type = "LoadBalancer"
-
+      # Chart 43+: type lives under service.spec (service.type is rejected).
       spec = {
+        type                  = "LoadBalancer"
         externalTrafficPolicy = "Local"
       }
 
