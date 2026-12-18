@@ -23,7 +23,7 @@ tofu plan -input=false
 ```
 
 Local applies need credentials in env: `GITHUB_TOKEN` (PAT, admin:org),
-`CLOUDFLARE_API_TOKEN`, `TF_VAR_cloudflare_dns_api_token`, and the Scaleway S3
+`CLOUDFLARE_API_TOKEN`, `TF_VAR_cloudflare_dns_api_token`, `TF_VAR_keycloak_version`, and the Scaleway S3
 keys as `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` (state backend). OCI auth
 comes from `terraform.tfvars` (gitignored; copy from `terraform.tfvars.example`).
 
@@ -83,7 +83,11 @@ Dependency chain matters — edits that reorder it will fail mid-apply:
    rebuild the instance with `kubectl cnpg destroy <cluster> <instance>`.
    `instances: 1` on this class has no redundancy. **No backups yet**
    (barman-cloud → Scaleway planned).
-6. **Grafana Alloy** — DaemonSet shipping logs/metrics/traces to Grafana Cloud;
+6. **Keycloak Operator** — operator only (`keycloak-system`, chart
+   `oci://quay.io/keycloak/keycloak-operator-helm`), watches all namespaces;
+   app repos declare their own `Keycloak` CRs. Version has **no default**:
+   `TF_VAR_keycloak_version`, fed in CI from the `KEYCLOAK_VERSION` repo variable.
+7. **Grafana Alloy** — DaemonSet shipping logs/metrics/traces to Grafana Cloud;
    deployed only when `grafana_cloud_token` is set.
 
 `dns.tf` reads Traefik's assigned NLB IP and creates Cloudflare A records for

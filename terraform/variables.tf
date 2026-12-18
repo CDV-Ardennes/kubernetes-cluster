@@ -188,6 +188,11 @@ variable "cnpg_version" {
   default     = "0.29.1" # operator 1.30.1
 }
 
+variable "keycloak_version" {
+  type        = string
+  description = "Keycloak Operator Helm chart version (oci://quay.io/keycloak/keycloak-operator-helm). Chart, operator and Keycloak image share this version. Supplied via env (TF_VAR_keycloak_version, fed from KEYCLOAK_VERSION)."
+}
+
 variable "acme_email" {
   type        = string
   description = "Contact email for the Let's Encrypt ACME account."

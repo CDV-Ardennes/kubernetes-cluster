@@ -356,6 +356,27 @@ resource "kubernetes_storage_class_v1" "longhorn_cnpg" {
   depends_on = [helm_release.longhorn]
 }
 
+# --- Keycloak Operator (Keycloak instances declared by app repos) ---
+# Operator only: app repos create their own `Keycloak` / `KeycloakRealmImport`
+# CRs (watches all namespaces). The chart pins operator + Keycloak server images
+# to its own version, so one variable moves all three. Images are multi-arch.
+
+resource "helm_release" "keycloak_operator" {
+  name             = "keycloak-operator"
+  repository       = "oci://quay.io/keycloak"
+  chart            = "keycloak-operator-helm"
+  version          = var.keycloak_version
+  namespace        = "keycloak-system"
+  create_namespace = true
+  timeout          = 600
+
+  values = [yamlencode({
+    crds = { enabled = true }
+  })]
+
+  depends_on = [oci_containerengine_node_pool.workers]
+}
+
 # --- Grafana Alloy (logs + metrics + traces → Grafana Cloud) ---
 # Cluster telemetry collector. Runs as a DaemonSet (one pod per node) so it can
 # tail each node's pod logs and scrape node-local kubelet/cAdvisor. Endpoints +
