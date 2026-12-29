@@ -176,9 +176,11 @@ flowchart TB
 | cert-manager | `cert-manager` | Let's Encrypt DNS-01 wildcard cert (`*.cdv-ardennes.fr`) |
 | Grafana Alloy | `alloy` | Logs + metrics collector → Grafana Cloud |
 | CloudNativePG | `cnpg-system` | Postgres operator; apps declare `Cluster`s on the `longhorn-cnpg` StorageClass |
+| Barman Cloud plugin | `cnpg-system` | Backups of the Postgres clusters to object storage; apps declare their `ObjectStore` and `ScheduledBackup` |
 | healthcheck | `healthcheck` | Caddy probe app proving the ingress path |
 
-External: **Cloudflare** (DNS), **Scaleway Object Storage** (OpenTofu state),
+External: **Cloudflare** (DNS), **Scaleway Object Storage** (OpenTofu state,
+database backups),
 **GitHub Actions** (CI/CD + org-secret export), **Grafana Cloud** (observability).
 
 ---
