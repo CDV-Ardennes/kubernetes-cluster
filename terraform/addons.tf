@@ -331,6 +331,31 @@ resource "helm_release" "cnpg" {
   depends_on = [oci_containerengine_node_pool.workers]
 }
 
+# --- Barman Cloud plugin (backups of the CNPG clusters to object storage) ---
+# Plugin only: each app repo declares its own `ObjectStore` and `ScheduledBackup`
+# next to its `Cluster`, and enables the plugin in `Cluster.spec.plugins`. The
+# plugin must run in the namespace of the operator. Its chart creates a
+# self-signed cert-manager Issuer for the mTLS between the operator and the
+# plugin, and ships the `ObjectStore` CRD. Images are multi-arch (arm64 OK on A1).
+
+resource "helm_release" "cnpg_barman_plugin" {
+  name       = "plugin-barman-cloud"
+  repository = "https://cloudnative-pg.github.io/charts"
+  chart      = "plugin-barman-cloud"
+  version    = var.cnpg_barman_plugin_version
+  namespace  = "cnpg-system"
+  timeout    = 600
+
+  values = [yamlencode({
+    resources = {
+      requests = { cpu = "10m", memory = "64Mi" }
+      limits   = { memory = "256Mi" }
+    }
+  })]
+
+  depends_on = [helm_release.cnpg, helm_release.cert_manager]
+}
+
 # Dedicated Longhorn class for CNPG volumes. CNPG replicates at the Postgres
 # level (one instance per node), so storage-level replication would only double
 # disk usage and write I/O on the shared 2x100GB boot disks. One replica pinned

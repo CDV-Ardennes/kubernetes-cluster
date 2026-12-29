@@ -188,6 +188,12 @@ variable "cnpg_version" {
   default     = "0.29.1" # operator 1.30.1
 }
 
+variable "cnpg_barman_plugin_version" {
+  type        = string
+  description = "Barman Cloud plugin Helm chart (plugin-barman-cloud) version. Needs CloudNativePG 1.30 or newer. Verify latest at cloudnative-pg.github.io/charts."
+  default     = "0.9.0" # plugin 0.16.0
+}
+
 variable "keycloak_version" {
   type        = string
   description = "Keycloak Operator Helm chart version (oci://quay.io/keycloak/keycloak-operator-helm). Chart, operator and Keycloak image share this version. Supplied via env (TF_VAR_keycloak_version, fed from KEYCLOAK_VERSION)."

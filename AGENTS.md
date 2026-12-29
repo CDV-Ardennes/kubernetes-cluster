@@ -81,8 +81,17 @@ Dependency chain matters — edits that reorder it will fail mid-apply:
    `instances: 2` and `affinity.podAntiAffinityType: required` (one instance
    per node). Caveats: a volume is pinned to its node, so after losing a node
    rebuild the instance with `kubectl cnpg destroy <cluster> <instance>`.
-   `instances: 1` on this class has no redundancy. **No backups yet**
-   (barman-cloud → Scaleway planned).
+   `instances: 1` on this class has no redundancy.
+   **Backups**: the Barman Cloud plugin (`plugin-barman-cloud`, same namespace)
+   is installed here, and nothing else. Each app repo declares an `ObjectStore`
+   and a `ScheduledBackup` next to its `Cluster`, and sets
+   `Cluster.spec.plugins` with `isWALArchiver: true`. A `Cluster` without them
+   has no backup. The backups of every app go to the state bucket, under
+   `s3://cdv08-terraform-state/postgres-backups/`: the plugin adds one folder
+   per `Cluster` name, so the names must differ between apps. They use the key
+   of the state (`SCW_ACCESS_KEY` / `SCW_SECRET_KEY`), which can read and delete
+   the state too: keep it in a Secret that only the `ObjectStore` references,
+   never in a Secret that an app pod loads.
 6. **Keycloak Operator** — operator only (`keycloak-system`, chart
    `oci://quay.io/keycloak/keycloak-operator-helm`), watches all namespaces;
    app repos declare their own `Keycloak` CRs. Version has **no default**:
